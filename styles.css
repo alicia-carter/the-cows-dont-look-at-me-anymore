@@ -33,3 +33,19 @@ body{background:#fff;color:#000;font-family:Jost,sans-serif}.book-details{max-wi
 .house,.tree,.cow,.doorway{visibility:hidden}.word{transform-origin:50% 75%}.controls button{font-family:Jost,sans-serif}
 
 .author-photo{aspect-ratio:auto;background:none}.author-photo img{display:block;width:100%;height:auto}
+
+/* V17: independent additive motion, enabled only after the story finishes. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .scene.is-settled .piece,.scene.is-settled .word{pointer-events:auto;transition:rotate .22s ease,translate .22s ease,scale .22s ease;}
+ .scene.is-settled .headline,.scene.is-settled .line{pointer-events:none}
+ .scene.is-settled .house:hover{translate:0 -3px;rotate:-1.5deg;scale:1.025}
+ .scene.is-settled .tree:hover,.scene.is-settled .cow:hover,.scene.is-settled .girl:hover{animation:paper-nudge .8s ease-in-out infinite alternate}
+ .scene.is-settled .word:hover{translate:0 -5px;rotate:2deg;scale:1.035}
+ .author-photo{overflow:hidden}.author-photo img{transition:transform .45s ease}.author-photo:hover img{transform:scale(1.035)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .scene.is-settled .tree{animation:paper-breathe 5s ease-in-out infinite alternate}
+ .scene.is-settled .tree:nth-of-type(2n){animation-delay:-2s}
+}
+@keyframes paper-nudge{from{rotate:-2deg;translate:0 -1px}to{rotate:2deg;translate:0 -2px}}
+@keyframes paper-breathe{from{rotate:-.22deg}to{rotate:.22deg}}

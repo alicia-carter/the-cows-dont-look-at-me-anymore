@@ -23,7 +23,7 @@ function glue(el,time,start,length,angle,dx,dy,flip=1,base=0){
  el.style.transform=`translate(${dx*(1-q)}%,${dy*(1-q)}%) rotate(${base+angle*(1-q)}deg) scale(${(1+.12*(1-q)-.025*press)*flip},${1+.12*(1-q)-.025*press})`;
  el.style.filter=`drop-shadow(${1+8*(1-q)}px ${2+14*(1-q)}px ${1+7*(1-q)}px rgba(48,39,29,${.4+.15*(1-q)}))`;
 }
-function render(time){let t=Math.max(0,time-intro);
+function render(time){document.querySelector('.scene').classList.toggle('is-settled',time>=duration&&!reduced.matches);let t=Math.max(0,time-intro);
  glue(house,time,.35,1.05,-9,-24,13); glue(trees[0],time,.85,.9,8,-25,-8); glue(trees[1],time,1.15,1.05,-7,19,-9);
  doorway.style.visibility=time<1.4?'hidden':'visible';
 const open=smooth(clamp((t-.55)/.9))*(1-smooth(clamp((t-3.1)/.8)));door.style.transform=`rotateY(${-105*open}deg)`;walker.style.visibility=t<1.65?"hidden":"visible";let i=0;while(i<path.length-2&&t>path[i+1][0])i++;let a=path[i],b=path[i+1],p=smooth(clamp((t-a[0])/(b[0]-a[0])));let [x,y,w]=[1,2,3].map(j=>a[j]+(b[j]-a[j])*p);walker.style.left=x+'%';walker.style.top=y+'%';walker.style.width=w+'%';// A rigid paper puppet rocks around its lower edge, as if held on a stick.
